@@ -506,7 +506,7 @@ function Documentos({ user, initialFilters }) {
                           {/* Descargar archivo - Todos pueden descargar */}
                           {doc.archivo && (
                             <a
-                              href={`http://localhost:3000/uploads/${doc.archivo}`}
+                              href={`/uploads/${doc.archivo}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="btn-download"
@@ -1047,7 +1047,7 @@ function Documentos({ user, initialFilters }) {
                         <label>Archivo Adjunto</label>
                         <div>
                           <a
-                            href={`http://localhost:3000/uploads/${selectedDocument.archivo}`}
+                            href={`/uploads/${selectedDocument.archivo}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-download"
@@ -1169,7 +1169,7 @@ function Documentos({ user, initialFilters }) {
                         <label>Archivo Adjunto</label>
                         <div>
                           <a
-                            href={`http://localhost:3000/uploads/${selectedDocument.archivo}`}
+                            href={`/uploads/${selectedDocument.archivo}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-download"

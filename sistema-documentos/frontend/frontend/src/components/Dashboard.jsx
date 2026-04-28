@@ -425,7 +425,7 @@ function Dashboard({ user, onNavigate }) {
                         </button>
                         {doc.archivo && (
                           <a
-                            href={`http://localhost:3000/uploads/${doc.archivo}`}
+                            href={`/uploads/${doc.archivo}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Descargar documento"
@@ -545,7 +545,7 @@ function Dashboard({ user, onNavigate }) {
                   <label>Archivo Adjunto</label>
                   <div>
                     <a
-                      href={`http://localhost:3000/uploads/${selectedDocument.archivo}`}
+                      href={`/uploads/${selectedDocument.archivo}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-download"

@@ -7,6 +7,7 @@ const jwt = require('jsonwebtoken');
 
 const login = async (req, res) => {
     const { username, password } = req.body;
+    console.log(`🔑 Intento de login para el usuario: ${username}`);
 
     try {
         const user = await User.findOne({ where: { username } });

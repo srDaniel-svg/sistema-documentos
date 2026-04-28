@@ -1,4 +1,4 @@
-require("dotenv").config();
+require("dotenv").config({ path: require('path').resolve(__dirname, '.env') });
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
@@ -32,15 +32,27 @@ app.use("/api/documentos", documentosRoutes);
 const PORT = process.env.PORT || 3000;
 
 // Sincronizar base de datos y arrancar servidor
-sequelize.sync({ alter: true })
-  .then(async () => {
-    console.log("Base de datos sincronizada");
-    // await seedUsers(); // Desactivado para producción: No crear usuarios simulados
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  sequelize.sync({ alter: true })
+    .then(async () => {
+      console.log("Base de datos sincronizada");
+      // await seedUsers(); // Desactivado para producción: No crear usuarios simulados
 
-    app.listen(PORT, () => {
-      console.log(`Servidor backend corriendo en http://localhost:${PORT}`);
+      app.listen(PORT, () => {
+        console.log(`Servidor backend corriendo en http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Error al conectar con la base de datos:", error);
     });
-  })
-  .catch((error) => {
-    console.error("Error al conectar con la base de datos:", error);
-  });
+} else {
+  // Para Vercel (servidor sin estado o producción)
+  // Sincronizamos sin iniciar app.listen
+  // sync desactivado
+
+
+
+}
+
+// Exportar la aplicación para que Vercel la pueda usar como Serverless Function
+module.exports = app;

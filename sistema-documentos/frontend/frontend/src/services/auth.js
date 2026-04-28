@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 export const login = async (username, password) => {
     try {
@@ -10,7 +10,14 @@ export const login = async (username, password) => {
             body: JSON.stringify({ username, password }),
         });
 
-        const data = await response.json();
+        const text = await response.text();
+        let data;
+        try {
+            data = JSON.parse(text);
+        } catch (e) {
+            console.error("Error parsing JSON:", e, "Text:", text);
+            throw new Error(`Error del servidor (no es JSON): ${text.substring(0, 50)}`);
+        }
 
         if (!response.ok) {
             throw new Error(data.mensaje || 'Error en el login');
