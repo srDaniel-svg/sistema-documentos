@@ -1,0 +1,137 @@
+/* ===== VARIABLES GLOBALES (DARK GLASSMORPHISM THEME) ===== */
+:root {
+  /* Fondo general y paneles glassmorphism */
+  --bg-color: #050b14;
+  --panel-bg: rgba(12, 20, 40, 0.35); /* Más transparente para el efecto cristal */
+  --panel-bg-solid: rgba(12, 20, 40, 0.55);
+  --panel-border: rgba(255, 255, 255, 0.12); /* Borde un poco más visible */
+  --panel-border-light: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --glass-blur: blur(20px); /* Más difuminado */
+
+  /* Textos */
+  --text-main: #f0f4f8;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7a8ba3;
+  --text-dark: #1e293b;
+
+  /* Acentos */
+  --primary-color: #3b82f6;
+  --primary-gradient: linear-gradient(135deg, #2563eb, #1e40af);
+
+  /* Colores de Estado */
+  --status-pending: #f59e0b;
+  --status-pending-bg: rgba(245, 158, 11, 0.08); /* Más transparente */
+
+  --status-completed: #22c55e;
+  --status-completed-bg: rgba(34, 197, 94, 0.08);
+
+  --status-rejected: #ef4444;
+  --status-rejected-bg: rgba(239, 68, 68, 0.08);
+
+  --status-review: #3b82f6;
+  --status-review-bg: rgba(59, 130, 246, 0.08);
+
+  --status-approved: #10b981;
+  --status-approved-bg: rgba(16, 185, 129, 0.08);
+
+  /* Inputs y formularios */
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --input-focus: #3b82f6;
+
+  /* Hover */
+  --hover-bg: rgba(255, 255, 255, 0.03); /* Más transparente */
+  --row-hover: rgba(255, 255, 255, 0.04);
+
+  /* Gradientes para tarjetas de stat */
+  --gradient-green: linear-gradient(135deg, #059669, #10b981);
+  --gradient-orange: linear-gradient(135deg, #d97706, #f59e0b);
+  --gradient-blue: linear-gradient(135deg, #2563eb, #3b82f6);
+  --gradient-red: linear-gradient(135deg, #dc2626, #ef4444);
+
+  /* Scrollbar */
+  --scrollbar-bg: rgba(255, 255, 255, 0.03);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+}
+
+/* ===== RESET Y CONFIGURACIÓN GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: var(--bg-color);
+  background-image: url('/university_bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-main);
+
+  /* Overlay oscuro para resaltar los paneles translúcidos */
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 10, 20, 0.65);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: white;
+}
